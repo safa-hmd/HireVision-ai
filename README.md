@@ -1,246 +1,123 @@
 # HireVision AI 🚀
 
+**Junior developers apply to jobs and face interviews blind: they don't know how their resume reads to a recruiter, which offers actually fit them, or how they perform under technical questions. HireVision AI analyzes your resume, matches you to job offers, simulates the interview, and tells you exactly what to improve.**
+
+- 📄 **Resume analysis**: skills extracted, profile detected, scored, with optimization tips
+- 🎯 **Job matching**: a compatibility score between your resume and each job offer
+- 🎤 **Interview simulation**: adaptive technical questions with technical, vocal, and behavioral feedback
+- 📊 **Developer Readiness Score**: Backend, Frontend, Database, DevOps, Soft Skills, Interview
+- 🗺️ **Personalized roadmap**: a weekly plan built from your detected gaps
+- 🌐 **Multilingual**: French, English, Arabic (RTL)
+
+🔗 **[Live demo](https://hirevision-frontend.gentlebay-58ff12f9.swedencentral.azurecontainerapps.io/frontoffice/home)** · 🐳 `docker compose up --build` · 🏗️ [Architecture](#-architecture)
+
 [![CI](https://github.com/safa-hmd/HireVision-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/safa-hmd/HireVision-ai/actions/workflows/ci.yml)
 [![CD](https://github.com/safa-hmd/HireVision-ai/actions/workflows/cd.yml/badge.svg)](https://github.com/safa-hmd/HireVision-ai/actions/workflows/cd.yml)
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
 ![Azure](https://img.shields.io/badge/Azure-Container%20Apps-0078D4?logo=microsoftazure&logoColor=white)
-![License](https://img.shields.io/badge/license-academic-lightgrey)
-
-## 📌 Description
-
-**HireVision AI** est une plateforme intelligente de préparation aux entretiens pour développeurs.
-
-Elle permet de faire :
-
-- l'analyse intelligente de CV ;
-- le matching entre un candidat et une offre d'emploi ;
-- la simulation d'entretien technique ;
-- le calcul d'un **Developer Readiness Score** ;
-- la génération d'une roadmap personnalisée ;
-- l'analyse vocale et comportementale des réponses.
-
-🔗 **Démo en ligne** : [hirevision-frontend.gentlebay-58ff12f9.swedencentral.azurecontainerapps.io](https://hirevision-frontend.gentlebay-58ff12f9.swedencentral.azurecontainerapps.io/frontoffice/home)
-
----
-
-## 🏗️ Architecture
-
-HireVision AI repose sur une architecture multi-couches composée d'un frontend Angular, d'un backend Spring Boot, d'une base de données MySQL et d'un microservice IA basé sur FastAPI.
-
-### Architecture logique
+![Status](https://img.shields.io/badge/status-completed-brightgreen)
 
 <p align="center">
-  <img src="docs/images/architecture-logique.png" alt="Architecture logique de HireVision AI" width="900">
-</p>
-
-### Architecture physique
-
-<p align="center">
-  <img src="docs/images/architecture-physique.png" alt="Architecture physique de HireVision AI" width="900">
+  <img src="docs/images/screenshots/dashboard.png" alt="HireVision AI dashboard with the Developer Readiness Score" width="900">
 </p>
 
 ---
 
-## 📁 Structure du projet
+## 📑 Table of contents
 
-```
-HireVision-ai/
-│
-├── HireVision-ai/                  # Backend Spring Boot
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/com/projet/hirevisionai/
-│   │   │   │   ├── Config/
-│   │   │   │   ├── Controller/
-│   │   │   │   ├── Dto/
-│   │   │   │   ├── Entity/
-│   │   │   │   ├── Repository/
-│   │   │   │   ├── Security/
-│   │   │   │   ├── ServiceImpl/
-│   │   │   │   ├── ServiceInterface/
-│   │   │   │   └── HirevisionAiApplication.java
-│   │   │   │
-│   │   │   └── resources/
-│   │   │       ├── application.properties.example
-│   │   │       └── application.properties
-│   │   │
-│   │   └── test/                   # Tests unitaires + intégration (JUnit5, Mockito, H2)
-│   │
-│   ├── pom.xml
-│   └── Dockerfile
-│
-├── HireVision-ai_FrontEnd/          # Frontend Angular
-│   ├── src/
-│   │   ├── app/
-│   │   │   ├── auth/
-│   │   │   ├── frontoffice/
-│   │   │   ├── backoffice/
-│   │   │   ├── guards/
-│   │   │   ├── interceptors/
-│   │   │   └── services/
-│   │   ├── environments/            # environment.ts / environment.prod.ts
-│   │   ├── assets/
-│   │   ├── main.ts
-│   │   └── styles.css
-│   │
-│   ├── angular.json
-│   ├── package.json
-│   ├── tsconfig.json
-│   └── Dockerfile
-│
-├── ai-service/                      # Microservice IA FastAPI
-│   ├── main.py
-│   ├── extractor.py
-│   ├── ml_model.py
-│   ├── job_matcher.py
-│   ├── interview_analyzer.py
-│   ├── question_generator.py
-│   ├── llm_client.py
-│   ├── embeddings.py
-│   ├── train_model.py
-│   ├── clean_dataset.py
-│   ├── dataset.csv
-│   ├── dataset_clean.csv
-│   ├── model.joblib
-│   ├── tests/                       # Suite pytest
-│   ├── requirements.txt
-│   └── Dockerfile
-│
-├── docs/
-│   └── images/
-│       ├── architecture-logique.png
-│       └── architecture-physique.png
-│
-├── docker-compose.yml
-├── .env.example
-└── README.md
-```
-
-### Dossiers principaux
-
-- `HireVision-ai/` : contient l'API REST Spring Boot, les controllers, services, repositories, entités, DTOs et la configuration de sécurité.
-- `HireVision-ai_FrontEnd/` : contient l'application Angular avec les modules d'authentification, frontoffice, backoffice, guards et services.
-- `ai-service/` : contient le microservice IA FastAPI responsable de l'analyse CV, du matching emploi, des questions d'entretien et du feedback.
-- `docs/images/` : contient les schémas d'architecture utilisés dans le README.
+- [Why HireVision AI](#-why-hirevision-ai)
+- [Features](#-features)
+- [Screenshots](#️-screenshots)
+- [Quick start (Docker)](#-quick-start-docker)
+- [Architecture](#-architecture)
+- [Tech stack](#️-tech-stack)
+- [Project structure](#-project-structure)
+- [Local development](#-local-development-without-docker)
+- [Tests](#-tests)
+- [CI/CD](#-cicd)
+- [Azure deployment](#️-azure-deployment)
+- [Security](#-security)
+- [Challenges and future work](#️-challenges-and-future-work)
+- [Author](#-author)
 
 ---
 
-## ✨ Fonctionnalités
+## 🎯 Why HireVision AI
 
-### Candidat
-
-- 📄 **Analyse CV IA** : extraction de compétences, détection du profil, score global et recommandations d'optimisation.
-- 🎯 **Job Matching** : calcul de compatibilité entre le CV du candidat et les offres d'emploi.
-- 🎤 **Simulation d'entretien** : questions adaptatives par spécialité avec analyse des réponses.
-- 📊 **Developer Readiness Score** : score multi-axe : Backend, Frontend, Database, DevOps, Soft Skills et Interview.
-- 🗺️ **Roadmap personnalisée** : plan de carrière hebdomadaire basé sur les lacunes détectées.
-- 🏅 **Gamification** : badges, progression et suivi de performance.
-- 🌙 **Dark Mode** : mode sombre mémorisé.
-- 🌐 **Multilingue** : français, anglais et arabe (RTL).
-
-### Administrateur
-
-- Dashboard analytics.
-- Gestion des utilisateurs.
-- Gestion des offres d'emploi.
-- Gestion des questions d'entretien.
-- Gestion des abonnements.
-- Gestion des paramètres de la plateforme.
+| Problem | What HireVision AI does |
+|---|---|
+| You don't know how your resume is judged | Scores it, extracts skills, gives concrete recommendations |
+| You don't know which offers fit you | Computes a compatibility score per job offer |
+| Interviews are stressful and you can't practice realistically | Simulates adaptive technical interviews and analyzes your answers (content, voice, behavior) |
+| You don't know what to learn next | Builds a weekly roadmap from your gaps |
 
 ---
 
-## 🛠️ Technologies utilisées
+## ✨ Features
 
-### Frontend
+### Candidate
 
-- Angular 17
-- TypeScript
-- HTML5 / CSS3
-- RxJS
-- Chart.js
-- CoreUI
-- ngx-translate
+- 📄 **AI resume analysis**: skill extraction, profile detection, overall score, optimization recommendations.
+- 🎯 **Job matching**: compatibility score between a resume and job offers.
+- 🎤 **Interview simulation**: adaptive questions by specialty with answer analysis.
+- 📊 **Developer Readiness Score**: multi-axis score (Backend, Frontend, Database, DevOps, Soft Skills, Interview).
+- 🗺️ **Personalized roadmap**: weekly career plan based on detected gaps.
+- 🏅 **Gamification**: badges, progress tracking, performance history.
+- 🌙 **Dark mode**: remembered across sessions.
+- 🌐 **Multilingual**: French, English, Arabic (RTL).
 
-### Backend
+### Administrator
 
-- Java 17
-- Spring Boot
-- Spring Security
-- JWT
-- Spring Data JPA
-- Hibernate
-- Maven
-- Swagger / SpringDoc OpenAPI
-
-### IA / Machine Learning
-
-- Python
-- FastAPI
-- sentence-transformers (`paraphrase-multilingual-MiniLM-L12-v2`)
-- pdfplumber
-- OpenCV
-- NumPy
-- Joblib
-- Groq / LLM API
-
-### Base de données et services externes
-
-- MySQL
-- Google OAuth2
-- SMTP Gmail
-- Cloudinary
-
-### DevOps
-
-- Docker / Docker Compose
-- Nginx
-- GitHub Actions (CI/CD)
-- Docker Hub
-- Azure Container Apps
-- Azure Database for MySQL
+- Analytics dashboard
+- User, job offer, interview question, and subscription management
+- Platform settings
 
 ---
 
-## ✅ Tests
+## 🖼️ Screenshots
 
-Le projet est couvert par une suite de tests sur les trois couches :
+| Login | Dashboard: Readiness Score |
+|---|---|
+| <img src="docs/images/screenshots/login.png" alt="Login page" width="420"> | <img src="docs/images/screenshots/dashboard.png" alt="Candidate dashboard" width="420"> |
 
-| Couche | Outils | Couverture |
-|---|---|---|
-| Backend | JUnit5, Mockito, H2 (in-memory) | Tests unitaires des services, tests d'intégration (`AbstractIntegrationTest`), tests des controllers (auth, user, CV, offres, sécurité) |
-| Frontend | Jasmine / Karma | 19 fichiers `spec.ts` couvrant services, guards, interceptors et pipes |
-| Service IA | pytest | Job matching, modèle ML, extraction CV, génération de questions, client LLM, analyse GitHub |
+| Resume analysis | Job matching |
+|---|---|
+| <img src="docs/images/screenshots/cv-analysis.png" alt="Resume analysis" width="420"> | <img src="docs/images/screenshots/job-matching.png" alt="Job matching" width="420"> |
 
-```bash
-# Backend
-cd HireVision-ai
-./mvnw test
+| Interview preparation | Live interview session |
+|---|---|
+| <img src="docs/images/screenshots/interview-prep.png" alt="Interview preparation" width="420"> | <img src="docs/images/screenshots/interview-session.png" alt="AI interview session" width="420"> |
 
-# Frontend
-cd HireVision-ai_FrontEnd
-npm test
+<details>
+<summary>Admin dashboard, CI/CD and Docker Hub screenshots</summary>
 
-# Service IA
-cd ai-service
-pytest
-```
+<p align="center">
+  <img src="docs/images/screenshots/admin-dashboard.png" alt="Admin dashboard" width="900">
+</p>
+<p align="center">
+  <img src="docs/images/screenshots/github-actions-ci.png" alt="GitHub Actions CI pipeline" width="900">
+</p>
+<p align="center">
+  <img src="docs/images/screenshots/github-actions-cd.png" alt="GitHub Actions CD pipeline" width="900">
+</p>
+<p align="center">
+  <img src="docs/images/screenshots/dockerhub-repos.png" alt="Docker Hub repositories" width="900">
+</p>
+
+</details>
 
 ---
 
-## 🚀 Démarrage rapide avec Docker
+## 🚀 Quick start (Docker)
 
-### 1. Cloner le projet
 ```bash
 git clone https://github.com/safa-hmd/HireVision-ai.git
 cd HireVision-ai
+cp .env.example .env      # then fill in the values below
+docker compose up --build
 ```
 
-### 2. Configurer les variables d'environnement
-```bash
-cp .env.example .env
-```
-
-Puis remplir les valeurs nécessaires dans `.env` :
+Required values in `.env`:
 
 ```
 GROQ_API_KEY=your_groq_api_key
@@ -251,103 +128,124 @@ MAIL_USERNAME=your_email
 MAIL_PASSWORD=your_app_password
 ```
 
-### 3. Démarrer tous les services
-```bash
-docker compose up --build
-```
-
-### Services accessibles
-
 | Service | URL |
 |---|---|
 | Frontend | `http://localhost:4200` |
 | Backend | `http://localhost:8086/HireVision` |
-| Swagger Backend | `http://localhost:8086/HireVision/swagger-ui.html` |
-| AI Service Docs | `http://localhost:8000/docs` |
+| Backend Swagger | `http://localhost:8086/HireVision/swagger-ui.html` |
+| AI Service docs | `http://localhost:8000/docs` |
+| Backend health | `http://localhost:8086/HireVision/actuator/health` |
+| AI service health | `http://localhost:8000/health` |
+
+Useful commands:
+
+```bash
+docker compose up -d         # detached mode
+docker compose down          # stop and remove containers
+docker compose down -v       # also remove volumes (resets the DB)
+```
 
 ---
 
-## Prérequis pour le développement local
+## 🏗️ Architecture
 
-Si tu veux exécuter le projet sans Docker, tu dois installer :
+HireVision AI is a multi-layer system: an Angular frontend, a Spring Boot backend, a MySQL database, and a FastAPI AI microservice.
 
-- Java 17 ou plus ;
-- Maven ;
-- Node.js 18 ou plus ;
-- npm ;
-- Python 3.10 ou plus ;
-- MySQL 8.0.
+### Logical architecture
+
+<p align="center">
+  <img src="docs/images/architecture-logique.png" alt="HireVision AI logical architecture" width="900">
+</p>
+
+### Physical architecture
+
+<p align="center">
+  <img src="docs/images/architecture-physique.png" alt="HireVision AI physical architecture" width="900">
+</p>
+
+> **⚠️ Important:** these two diagrams are the source of truth for how the three services and the database talk to each other. Check them before changing any service URL, port, or network config.
 
 ---
 
-## Installation locale
+## 🛠️ Tech stack
 
-### 1. Backend Spring Boot
+| Layer | Technologies |
+|---|---|
+| Frontend | Angular 17, TypeScript, RxJS, Chart.js, CoreUI, ngx-translate |
+| Backend | Java 17, Spring Boot, Spring Security, JWT, Spring Data JPA, Hibernate, Maven, SpringDoc OpenAPI |
+| AI / ML | Python, FastAPI, sentence-transformers (`paraphrase-multilingual-MiniLM-L12-v2`), pdfplumber, OpenCV, NumPy, Joblib, Groq LLM API |
+| Data and services | MySQL, Google OAuth2, SMTP Gmail, Cloudinary |
+| DevOps | Docker / Compose, Nginx, GitHub Actions, Docker Hub, Azure Container Apps, Azure Database for MySQL |
+
+---
+
+## 📁 Project structure
+
+```
+HireVision-ai/
+├── HireVision-ai/                  # Spring Boot backend
+│   ├── src/main/java/com/projet/hirevisionai/
+│   │   ├── Config/  Controller/  Dto/  Entity/  Repository/
+│   │   ├── Security/  ServiceImpl/  ServiceInterface/
+│   │   └── HirevisionAiApplication.java
+│   ├── src/main/resources/application.properties.example
+│   ├── src/test/                   # JUnit5, Mockito, H2
+│   ├── pom.xml
+│   └── Dockerfile
+│
+├── HireVision-ai_FrontEnd/          # Angular frontend
+│   ├── src/app/                    # auth, frontoffice, backoffice, guards, interceptors, services
+│   ├── src/environments/           # environment.ts / environment.prod.ts
+│   ├── angular.json  package.json
+│   └── Dockerfile
+│
+├── ai-service/                      # FastAPI AI microservice
+│   ├── main.py  extractor.py  ml_model.py  job_matcher.py
+│   ├── interview_analyzer.py  question_generator.py
+│   ├── llm_client.py  embeddings.py
+│   ├── train_model.py  clean_dataset.py
+│   ├── dataset.csv  dataset_clean.csv  model.joblib
+│   ├── tests/                      # pytest
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── docs/images/                     # diagrams and screenshots
+├── docker-compose.yml
+├── .env.example
+└── README.md
+```
+
+---
+
+## 💻 Local development (without Docker)
+
+**Prerequisites:** Java 17+, Maven, Node.js 18+, npm, Python 3.10+, MySQL 8.0
+
+### 1. Spring Boot backend
 
 ```bash
 cd HireVision-ai
 cp src/main/resources/application.properties.example src/main/resources/application.properties
+# edit application.properties, then:
+./mvnw spring-boot:run            # Windows: mvnw.cmd spring-boot:run
 ```
 
-Configurer le fichier `src/main/resources/application.properties`, puis lancer le backend :
+Runs at `http://localhost:8086/HireVision`.
 
-```bash
-./mvnw spring-boot:run
-```
-
-Sur Windows :
-```powershell
-mvnw.cmd spring-boot:run
-```
-
-Le backend démarre sur : `http://localhost:8086/HireVision`
-Swagger UI : `http://localhost:8086/HireVision/swagger-ui.html`
-
----
-
-### 2. Service IA FastAPI
+### 2. FastAPI AI service
 
 ```bash
 cd ai-service
 python -m venv venv
-```
-
-Sur Windows :
-```powershell
-venv\Scripts\activate
-```
-
-Sur Linux / macOS :
-```bash
-source venv/bin/activate
-```
-
-Installer les dépendances :
-```bash
+source venv/bin/activate          # Windows: venv\Scripts\activate
 pip install -r requirements.txt
+cp .env.example .env              # set GROQ_API_KEY=your_groq_api_key
+python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-Créer le fichier `.env` :
-```bash
-cp .env.example .env
-```
+Runs at `http://localhost:8000` (docs at `/docs`).
 
-Puis renseigner la clé :
-```
-GROQ_API_KEY=your_groq_api_key
-```
-
-Lancer le service IA :
-```bash
-uvicorn main:app --host 0.0.0.0 --port 8000 --reload
-```
-
-Le service IA démarre sur : `http://localhost:8000`
-Documentation interactive : `http://localhost:8000/docs`
-
----
-
-### 3. Frontend Angular
+### 3. Angular frontend
 
 ```bash
 cd HireVision-ai_FrontEnd
@@ -355,69 +253,36 @@ npm install
 npm start
 ```
 
-Le frontend démarre sur : `http://localhost:4200`
+Runs at `http://localhost:4200`.
 
 ---
 
-## 🔒 Sécurité
+## ✅ Tests
 
-- Les secrets sensibles sont externalisés via des variables d'environnement.
-- Les fichiers `.env` et `application.properties` contenant des valeurs réelles ne doivent jamais être commités.
-- Les fichiers sensibles doivent être ajoutés dans `.gitignore`.
-- Les endpoints protégés exigent un JWT valide.
-- Les endpoints liés au CV et au matching vérifient la propriété des ressources (ownership).
-- Le service IA applique une configuration CORS restreinte.
-
----
-
-## 🐳 Docker
-
-Chaque service possède son propre `Dockerfile`.
-
-| Fichier | Service |
-|---|---|
-| `HireVision-ai/Dockerfile` | Backend Spring Boot |
-| `HireVision-ai_FrontEnd/Dockerfile` | Frontend Angular + Nginx |
-| `ai-service/Dockerfile` | Service IA FastAPI |
-| `docker-compose.yml` | Orchestration complète |
+| Layer | Tools | Coverage |
+|---|---|---|
+| Backend | JUnit5, Mockito, H2 | Service unit tests, integration tests, controller tests (auth, user, CV, job offers, security) |
+| Frontend | Jasmine / Karma | 19 `spec.ts` files: services, guards, interceptors, pipes |
+| AI service | pytest | Job matching, ML model, resume extraction, question generation, LLM client, GitHub analysis |
 
 ```bash
-docker compose up --build    # Premier démarrage
-docker compose up -d         # Mode daemon (arrière-plan)
-docker compose down          # Arrêter et supprimer les conteneurs
-docker compose down -v       # + Supprimer les volumes (réinitialise la DB)
+cd HireVision-ai && ./mvnw test
+cd HireVision-ai_FrontEnd && npm test
+cd ai-service && pytest
 ```
 
 ---
 
 ## 🔄 CI/CD
 
-Le projet utilise **GitHub Actions** pour l'intégration et la livraison continues.
+**GitHub Actions** handles integration and delivery.
 
-### Pipeline CI
+- **CI** (every `push` and `pull_request`): Maven backend build, Angular frontend build, Docker image builds via Compose.
+- **CD** (after CI succeeds): log in to Docker Hub, build images, push them.
 
-Déclenché automatiquement à chaque `push` et `pull request` :
+Required GitHub secrets: `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`
 
-- Build du backend avec Maven
-- Build du frontend avec npm et Angular CLI
-- Build des images Docker via Docker Compose
-
-### Pipeline CD
-
-Déclenché après le succès du pipeline CI :
-
-- Connexion à Docker Hub via les secrets GitHub
-- Build des images Docker
-- Push des images vers Docker Hub
-
-### Secrets GitHub requis
-
-```
-DOCKERHUB_USERNAME
-DOCKERHUB_TOKEN
-```
-
-### Images Docker Hub
+Published images:
 
 ```
 hamdisafa/hirevision-backend:latest
@@ -427,164 +292,56 @@ hamdisafa/hirevision-ai-service:latest
 
 ---
 
-## ☁️ Déploiement Azure
+## ☁️ Azure deployment
 
-L'application est déployée en production sur **Azure Container Apps**, avec une base de données **Azure Database for MySQL**.
+Deployed on **Azure Container Apps**, backed by **Azure Database for MySQL** (region: Sweden Central, resource group `hirevision-rg-swe`, registry: Docker Hub).
 
-### Ressources Azure
-
-| Container App | Rôle | Région |
-|---|---|---|
-| `hirevision-frontend` | Angular + Nginx | Sweden Central |
-| `hirevision-backend` | API Spring Boot | Sweden Central |
-| `hirevision-ai-service` | Microservice FastAPI | Sweden Central |
-| `hirevision-mysql` | Base de données | Sweden Central |
-
-- **Resource Group** : `hirevision-rg-swe`
-- **Container Apps Environment** : `managedEnvironment-hirevision...`
-- **Registre de conteneurs** : Docker Hub
-
-### URL de production
-
-Frontend :
-```
-https://hirevision-frontend.gentlebay-58ff12f9.swedencentral.azurecontainerapps.io/frontoffice/home
-```
-
-### Architecture de déploiement
-
-```
-GitHub Repository
-        │
-        ▼
-GitHub Actions CI/CD
-        │
-        ▼
-    Docker Hub
-        │
-        ▼
-Azure Container Apps
-        │
-        ├── Frontend Container
-        ├── Backend Container
-        └── AI Service Container
-        │
-        ▼
-Azure Database for MySQL
-```
-
-### Points d'attention lors du déploiement Azure
-
-- Les URLs `localhost` codées en dur dans les services Angular doivent être remplacées par des variables d'environnement (`environment.ts` / `environment.prod.ts` + `fileReplacements` dans `angular.json`).
-- Le `Dockerfile` du frontend ne doit pas référencer de `proxy_pass` pointant vers un hostname Docker Compose (invalide sur Azure) ; Nginx doit appeler directement l'URL publique du backend.
-- Les variables `SPRING_DATASOURCE_URL`, `AI_SERVICE_URL` et `FRONTEND_URL` doivent être configurées comme variables d'environnement de chaque Container App plutôt que codées en dur.
-
----
-
-## 📚 API Documentation
-
-| URL | Description |
+| Resource | Role |
 |---|---|
-| `http://localhost:8086/HireVision/swagger-ui.html` | Swagger UI Backend |
-| `http://localhost:8000/docs` | Swagger UI FastAPI |
-| `http://localhost:8086/HireVision/actuator/health` | Health Check Backend |
-| `http://localhost:8000/health` | Health Check AI Service |
+| `hirevision-frontend` | Angular + Nginx |
+| `hirevision-backend` | Spring Boot API |
+| `hirevision-ai-service` | FastAPI microservice |
+| `hirevision-mysql` | Database |
+
+```
+GitHub → GitHub Actions CI/CD → Docker Hub → Azure Container Apps
+                                              ├── Frontend
+                                              ├── Backend
+                                              └── AI Service  →  Azure Database for MySQL
+```
+
+> **⚠️ Points to watch:**
+> - Replace hardcoded `localhost` URLs in Angular with `environment.ts` / `environment.prod.ts` (+ `fileReplacements` in `angular.json`).
+> - Nginx must call the backend's public URL, not a Docker Compose hostname (`proxy_pass` is invalid on Azure otherwise).
+> - Set `SPRING_DATASOURCE_URL`, `AI_SERVICE_URL`, and `FRONTEND_URL` as environment variables on each Container App.
 
 ---
 
-## 🖼️ Captures d'écran
+## 🔒 Security
 
-### Connexion
-
-<p align="center">
-  <img src="docs/images/screenshots/login.png" alt="Page de connexion" width="450">
-</p>
-
-### Dashboard — Developer Readiness Score
-
-<p align="center">
-  <img src="docs/images/screenshots/dashboard.png" alt="Dashboard candidat" width="900">
-</p>
-
-### Analyse de CV par IA
-
-<p align="center">
-  <img src="docs/images/screenshots/cv-analysis.png" alt="Analyse de CV" width="900">
-</p>
-
-### Job Matching
-
-<p align="center">
-  <img src="docs/images/screenshots/job-matching.png" alt="Job matching" width="900">
-</p>
-
-### Préparation d'entretien
-
-<p align="center">
-  <img src="docs/images/screenshots/interview-prep.png" alt="Préparation d'entretien" width="900">
-</p>
-
-### Session d'entretien IA (analyse en temps réel)
-
-<p align="center">
-  <img src="docs/images/screenshots/interview-session.png" alt="Session d'entretien IA" width="900">
-</p>
-
-### Dashboard administrateur
-
-<p align="center">
-  <img src="docs/images/screenshots/admin-dashboard.png" alt="Dashboard administrateur" width="900">
-</p>
-
-### Pipeline CI/CD (GitHub Actions)
-
-<p align="center">
-  <img src="docs/images/screenshots/github-actions-ci.png" alt="Pipeline CI GitHub Actions" width="900">
-</p>
-
-<p align="center">
-  <img src="docs/images/screenshots/github-actions-cd.png" alt="Pipeline CD GitHub Actions" width="900">
-</p>
-
-### Images sur Docker Hub
-
-<p align="center">
-  <img src="docs/images/screenshots/dockerhub-repos.png" alt="Repositories Docker Hub" width="900">
-</p>
-
-*(à ajouter prochainement : Container Apps sur Azure)*
+- Secrets are externalized through environment variables.
+- Never commit `.env` or an `application.properties` with real values; keep them in `.gitignore`.
+- Protected endpoints require a valid JWT.
+- CV and matching endpoints verify resource ownership.
+- The AI service uses a restricted CORS configuration.
 
 ---
 
-## ⚠️ Défis rencontrés
+## ⚠️ Challenges and future work
 
-- Timeout de build Docker lors de l'installation des dépendances Python.
-- Taille importante de l'image du service IA (dépendances ML).
-- Gestion des URLs `localhost` codées en dur lors du passage au déploiement cloud.
-- Blocage des endpoints de health check par Spring Security.
-- Récursion infinie JSON causée par les relations bidirectionnelles JPA.
-- Déploiement multi-services avec Azure Container Apps.
+**Challenges faced:** Docker build timeouts on Python dependencies, large AI image size, hardcoded `localhost` URLs in the cloud move, health checks blocked by Spring Security, infinite JSON recursion from bidirectional JPA relations, multi-service deployment on Azure.
 
-## 🔭 Améliorations futures
-
-- Optimiser la taille de l'image Docker du service IA.
-- Ajouter le monitoring et les logs sur Azure.
-- Automatiser le déploiement Docker Hub → Azure.
-- Améliorer le feedback des entretiens IA.
-- Renforcer la configuration de sécurité pour la production.
+**Possible enhancements:** smaller AI Docker image, monitoring and logging on Azure, automated Docker Hub → Azure deployment, better AI interview feedback, hardened production security.
 
 ---
 
-## 👤 Auteur
+## 👤 Author
 
-**Safa Hamdi**
-
-Étudiante ingénieure à ESPRIT.
-
-GitHub : [safa-hmd](https://github.com/safa-hmd)
+**Safa Hamdi**, Computer Engineering student at ESPRIT.
+GitHub: [safa-hmd](https://github.com/safa-hmd)
 
 ---
 
-## 📄 Licence
+## 📄 License
 
-© 2026 HireVision AI — Tous droits réservés.
+© 2026 HireVision AI. 
