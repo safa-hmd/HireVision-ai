@@ -60,7 +60,9 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         }
 
         // 5. Si email valide et pas encore authentifié
-        if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+        // Le JWT du header a TOUJOURS priorité sur une éventuelle authentification
+        // restaurée depuis une ancienne session (cookie JSESSIONID)
+        if (email != null) {
 
             UserDetails userDetails = userDetailsService.loadUserByUsername(email);
 
