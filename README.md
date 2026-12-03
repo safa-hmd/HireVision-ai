@@ -344,4 +344,4 @@ GitHub: [safa-hmd](https://github.com/safa-hmd)
 
 ## 📄 License
 
-© 2026 HireVision AI. Academic project, all rights reserved.
+© 2026 HireVision AI. 
